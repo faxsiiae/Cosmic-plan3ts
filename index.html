@@ -4,172 +4,332 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COSMIC PLANETS | Explore the Unknown</title>
+<title>COSMIC PLANETS | Explore Beyond</title>
+<meta name="description" content="Explore planets, galaxies, black holes and the mysteries of our universe.">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  background:#050713;color:white;
-  font-family:Arial,sans-serif;
-  overflow-x:hidden;
+ background:#050711;color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ overflow-x:hidden;
 }
+a{color:inherit;text-decoration:none}
 header{
-  display:flex;justify-content:space-between;
-  align-items:center;padding:24px 7%;
-  border-bottom:1px solid #ffffff18;
-  position:sticky;top:0;background:#050713ed;
-  z-index:10;backdrop-filter:blur(12px);
+ position:sticky;top:0;z-index:100;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:20px 7%;
+ background:#060914ed;
+ border-bottom:1px solid #ffffff18;
+ backdrop-filter:blur(15px);
 }
-.logo{font-size:22px;font-weight:900;letter-spacing:3px}
-.logo span{color:#9275ff}
-nav{display:flex;gap:25px}
-nav a{color:#b9bfd5;text-decoration:none;font-size:13px}
-nav a:hover{color:#a995ff}
+.logo{font-weight:900;letter-spacing:3px;font-size:21px}
+.logo span{color:#9876ff}
+nav{display:flex;gap:25px;flex-wrap:wrap}
+nav a{font-size:12px;color:#bdc4d9;letter-spacing:1px}
+nav a:hover{color:#a78bfa}
 .hero{
-  min-height:650px;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;text-align:center;
-  padding:80px 20px;
-  background:radial-gradient(ellipse at 50% 45%,#30215b 0%,#10152d 35%,#050713 75%);
+ min-height:690px;display:flex;
+ flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;padding:60px 20px;
+ background:
+ linear-gradient(#05071166,#050711bb),
+ url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2200&q=85') center/cover;
 }
-.tag{color:#a995ff;letter-spacing:5px;font-size:12px;margin-bottom:25px}
-h1{font-size:clamp(45px,9vw,100px);letter-spacing:5px}
-h1 span{color:#9475ff}
-.hero p{color:#b7bfd6;max-width:600px;line-height:1.8;margin:25px auto}
+.eyebrow{color:#b39aff;letter-spacing:6px;font-size:12px}
+.hero h1{
+ font-size:clamp(48px,9vw,105px);
+ letter-spacing:5px;margin:25px 0;
+ text-shadow:0 0 40px #8b5cf6;
+}
+.hero h1 span{color:#a78bfa}
+.hero p{max-width:650px;color:#d2d7e7;line-height:1.9}
 .btn{
- display:inline-block;padding:15px 28px;
- background:#8061e9;color:white;text-decoration:none;
- border-radius:30px;font-weight:bold;
+ display:inline-block;margin-top:30px;
+ padding:15px 30px;border-radius:30px;
+ background:linear-gradient(110deg,#7048dc,#a17bff);
+ font-size:13px;font-weight:bold;
+ transition:.3s;
 }
-section{padding:90px 7%}
-.heading{text-align:center;margin-bottom:45px}
-.heading p{color:#9ca5c1;margin-top:12px}
-.heading h2{font-size:35px}
-.planets{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 30px #895cff77}
+section{padding:95px 7%}
+.heading{text-align:center;margin-bottom:48px}
+.heading small{color:#a78bfa;letter-spacing:4px}
+.heading h2{font-size:clamp(30px,5vw,48px);margin:15px 0}
+.heading p{color:#929db8;line-height:1.8}
+.planet-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
  gap:22px;
 }
 .card{
- background:linear-gradient(145deg,#151b35,#0b1021);
- border:1px solid #ffffff15;border-radius:18px;
- padding:25px;text-align:center;transition:.3s;
+ background:linear-gradient(145deg,#151c32,#090e1d);
+ border:1px solid #ffffff17;
+ border-radius:17px;overflow:hidden;
+ transition:.35s;
 }
-.card:hover{transform:translateY(-8px);border-color:#9275ff}
-.planet{
- width:115px;height:115px;border-radius:50%;
- margin:5px auto 25px;
- box-shadow:inset -18px -12px 25px #0008,0 0 35px #ffffff12;
+.card:hover{transform:translateY(-8px);border-color:#9876ff}
+.card img{
+ width:100%;height:190px;object-fit:cover;
+ display:block;transition:.5s;
 }
-.mercury{background:radial-gradient(circle at 35% 30%,#b6aaa0,#70645e 65%,#38323a)}
-.venus{background:radial-gradient(circle at 35% 30%,#ffe0a0,#bd713a 65%,#643b32)}
-.earth{background:radial-gradient(circle at 35% 30%,#8be5ff,#1763bd 55%,#092b68)}
-.mars{background:radial-gradient(circle at 35% 30%,#ffc18c,#b94e32 65%,#572b2b)}
-.jupiter{background:radial-gradient(circle at 35% 30%,#f6d4a5,#ad7653 55%,#5b403a)}
-.saturn{background:radial-gradient(ellipse at center,#e6c58e 0 38%,transparent 39%),linear-gradient(15deg,transparent 40%,#c9a77d 42% 48%,#f0d6a9 50% 55%,transparent 57%)}
-.uranus{background:radial-gradient(circle at 35% 30%,#c4ffff,#62b9c9 65%,#32677c)}
-.neptune{background:radial-gradient(circle at 35% 30%,#91baff,#2858c6 65%,#102b76)}
-.card h3{letter-spacing:2px;margin-bottom:10px}
-.card p{color:#9ca5c1;font-size:13px;line-height:1.6}
-.card a{display:inline-block;margin-top:17px;color:#a995ff;text-decoration:none}
-.info{
- background:linear-gradient(120deg,#171b3d,#10152b);
- border-radius:20px;padding:45px;text-align:center;
+.card:hover img{transform:scale(1.06)}
+.card-content{padding:23px}
+.card h3{letter-spacing:3px;margin-bottom:12px}
+.card p{color:#a3aec6;font-size:14px;line-height:1.7}
+.card button{
+ background:none;border:none;color:#ac91ff;
+ font-weight:bold;margin-top:20px;cursor:pointer;
+ font-size:12px;letter-spacing:1px;
 }
-.info p{color:#b7bfd6;line-height:1.8;margin-top:15px}
-footer{text-align:center;padding:30px;color:#727d9c;border-top:1px solid #ffffff15;font-size:13px}
-@media(max-width:650px){
+.feature{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:45px;align-items:center;margin-bottom:75px;
+}
+.feature img{
+ width:100%;height:340px;object-fit:cover;
+ border-radius:18px;border:1px solid #ffffff22;
+}
+.feature h3{font-size:32px;margin-bottom:18px}
+.feature p{color:#aab4ca;line-height:1.9}
+.feature.reverse img{order:2}
+.news-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;
+}
+.news-card{
+ background:#11182a;border:1px solid #ffffff16;
+ padding:28px;border-radius:16px;
+}
+.news-card h3{margin-bottom:14px;color:#b9a3ff}
+.news-card p{color:#aab4ca;line-height:1.7;font-size:14px}
+.cta{
+ text-align:center;padding:75px 25px;
+ border:1px solid #ffffff20;border-radius:20px;
+ background:radial-gradient(ellipse,#28204f,#0c1020 75%);
+}
+.cta h2{font-size:35px;margin-bottom:15px}
+.cta p{color:#aeb8cf;line-height:1.8}
+footer{
+ text-align:center;padding:35px 15px;
+ color:#79849e;border-top:1px solid #ffffff16;
+ font-size:12px;line-height:2;
+}
+.modal{
+ display:none;position:fixed;inset:0;z-index:200;
+ background:#000d;align-items:center;justify-content:center;
+ padding:20px;
+}
+.modal.show{display:flex}
+.modal-box{
+ background:#11182b;border:1px solid #9876ff66;
+ border-radius:18px;padding:30px;
+ width:min(500px,100%);max-height:85vh;overflow:auto;
+}
+.modal-box h2{color:#b49aff;margin-bottom:15px}
+.modal-box p{color:#c2cbe0;line-height:1.8}
+.close{
+ float:right;background:none;border:none;color:white;
+ font-size:27px;cursor:pointer;
+}
+@media(max-width:700px){
  header{flex-direction:column;gap:18px}
- nav{gap:13px;flex-wrap:wrap;justify-content:center}
- nav a{font-size:11px}
+ nav{justify-content:center;gap:14px}
+ nav a{font-size:10px}
  section{padding:65px 6%}
- .info{padding:28px}
+ .feature{grid-template-columns:1fr}
+ .feature.reverse img{order:0}
+ .feature img{height:230px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">COSMIC <span>PLANETS</span></div>
+ <a class="logo" href="#home">COSMIC <span>PLANETS</span></a>
  <nav>
   <a href="#home">HOME</a>
   <a href="#planets">PLANETS</a>
-  <a href="#discover">DISCOVER</a>
+  <a href="#galaxies">GALAXIES</a>
+  <a href="#blackholes">BLACK HOLES</a>
+  <a href="#discoveries">DISCOVERIES</a>
  </nav>
 </header>
 
 <main>
+
 <section class="hero" id="home">
- <div class="tag">A JOURNEY THROUGH THE UNIVERSE</div>
+ <div class="eyebrow">WELCOME TO THE UNIVERSE</div>
  <h1>COSMIC <span>PLANETS</span></h1>
- <p>Explore distant worlds, mysterious galaxies and the incredible secrets hidden across our universe.</p>
- <a class="btn" href="#planets">START EXPLORING ↗</a>
+ <p>Go beyond what you know. Explore distant worlds, mysterious galaxies and the incredible wonders of space.</p>
+ <a href="#planets" class="btn">BEGIN YOUR JOURNEY ↗</a>
 </section>
 
 <section id="planets">
  <div class="heading">
+  <small>OUR SOLAR SYSTEM</small>
   <h2>EXPLORE THE PLANETS</h2>
-  <p>Eight planets. One incredible solar system.</p>
+  <p>Eight unique worlds. Countless mysteries.</p>
  </div>
- <div class="planets">
-  <article class="card">
-   <div class="planet mercury"></div>
-   <h3>MERCURY</h3>
-   <p>The smallest planet and closest to the Sun.</p>
-   <a href="#discover">DISCOVER ↗</a>
-  </article>
-  <article class="card">
-   <div class="planet venus"></div>
-   <h3>VENUS</h3>
-   <p>A scorching world covered in thick clouds.</p>
-   <a href="#discover">DISCOVER ↗</a>
-  </article>
-  <article class="card">
-   <div class="planet earth"></div>
-   <h3>EARTH</h3>
-   <p>Our home planet, full of life and oceans.</p>
-   <a href="#discover">DISCOVER ↗</a>
-  </article>
-  <article class="card">
-   <div class="planet mars"></div>
-   <h3>MARS</h3>
-   <p>The red planet with a fascinating past.</p>
-   <a href="#discover">DISCOVER ↗</a>
-  </article>
-  <article class="card">
-   <div class="planet jupiter"></div>
-   <h3>JUPITER</h3>
-   <p>The giant planet with enormous storms.</p>
-   <a href="#discover">DISCOVER ↗</a>
-  </article>
-  <article class="card">
-   <div class="planet saturn"></div>
-   <h3>SATURN</h3>
-   <p>A gas giant famous for its beautiful rings.</p>
-   <a href="#discover">DISCOVER ↗</a>
-  </article>
-  <article class="card">
-   <div class="planet uranus"></div>
-   <h3>URANUS</h3>
-   <p>An icy world that rotates on its side.</p>
-   <a href="#discover">DISCOVER ↗</a>
-  </article>
-  <article class="card">
-   <div class="planet neptune"></div>
-   <h3>NEPTUNE</h3>
-   <p>A distant blue world with powerful winds.</p>
-   <a href="#discover">DISCOVER ↗</a>
-  </article>
+
+ <div class="planet-grid" id="planetGrid"></div>
+</section>
+
+<section id="galaxies">
+ <div class="heading">
+  <small>BEYOND OUR SOLAR SYSTEM</small>
+  <h2>THE GALAXIES</h2>
+  <p>Vast collections of stars, gas, dust and dark matter.</p>
+ </div>
+ <div class="feature">
+  <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1100&q=85" alt="Colourful distant nebula and stars">
+  <div>
+   <h3>A UNIVERSE OF GALAXIES</h3>
+   <p>Galaxies come in many shapes and sizes. Some contain billions or even trillions of stars. Our home galaxy is the Milky Way.</p>
+  </div>
+ </div>
+ <div class="feature reverse">
+  <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1100&q=85" alt="Earth viewed from space">
+  <div>
+   <h3>OUR COSMIC HOME</h3>
+   <p>Earth is part of the Milky Way galaxy. Our solar system sits in one of its spiral arms, surrounded by an enormous universe.</p>
+  </div>
  </div>
 </section>
 
-<section id="discover">
- <div class="info">
-  <h2>THE UNIVERSE IS WAITING</h2>
-  <p>From distant galaxies to mysterious black holes, there is always something new to discover.</p>
+<section id="blackholes">
+ <div class="heading">
+  <small>THE UNKNOWN</small>
+  <h2>BLACK HOLES</h2>
+  <p>Discover some of the most mysterious objects in the universe.</p>
+ </div>
+ <div class="feature">
+  <img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1100&q=85" alt="Deep space stars and cosmic clouds">
+  <div>
+   <h3>WHERE GRAVITY RULES</h3>
+   <p>A black hole is a region of space where gravity is so strong that nothing, not even light, can escape from beyond its event horizon.</p>
+  </div>
  </div>
 </section>
+
+<section id="discoveries">
+ <div class="heading">
+  <small>KEEP LOOKING UP</small>
+  <h2>SPACE DISCOVERIES</h2>
+  <p>There is always something new to learn about our universe.</p>
+ </div>
+ <div class="news-grid">
+  <div class="news-card">
+   <h3>🔭 THE JAMES WEBB TELESCOPE</h3>
+   <p>Explore how powerful space telescopes help scientists study distant galaxies and stars.</p>
+  </div>
+  <div class="news-card">
+   <h3>🪐 WORLDS BEYOND</h3>
+   <p>Exoplanets are planets that orbit stars outside our solar system. Thousands have been discovered.</p>
+  </div>
+  <div class="news-card">
+   <h3>✨ THE LIFE OF STARS</h3>
+   <p>Stars are born, change over time and eventually reach the end of their lives in different ways.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="cta">
+  <h2>THE UNIVERSE IS WAITING.</h2>
+  <p>One universe. Endless mysteries. Your journey has only just begun.</p>
+  <a href="#home" class="btn">BACK TO THE TOP ↑</a>
+ </div>
+</section>
+
 </main>
 
-<footer>© 2026 COSMIC PLANETS · EXPLORE THE UNKNOWN</footer>
+<footer>
+ COSMIC PLANETS © 2026<br>
+ EXPLORE THE UNKNOWN · DISCOVER THE IMPOSSIBLE
+</footer>
+
+<div class="modal" id="planetModal">
+ <div class="modal-box">
+  <button class="close" onclick="closePlanet()">×</button>
+  <h2 id="modalTitle"></h2>
+  <p id="modalText"></p>
+ </div>
+</div>
+
+<script>
+const planets=[
+ {
+ name:"MERCURY",image:"https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=900&q=85",
+ short:"The smallest planet and closest to the Sun.",
+ info:"Mercury is the smallest planet in our solar system. It is closest to the Sun and has a heavily cratered surface. A year on Mercury lasts just 88 Earth days."
+ },
+ {
+ name:"VENUS",image:"https://images.unsplash.com/photo-1614732484003-ef9881555dc3?auto=format&fit=crop&w=900&q=85",
+ short:"A hot world wrapped in thick clouds.",
+ info:"Venus is the second planet from the Sun. Its thick atmosphere traps heat, making it the hottest planet in our solar system."
+ },
+ {
+ name:"EARTH",image:"https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=900&q=85",
+ short:"Our home planet, filled with life.",
+ info:"Earth is the third planet from the Sun. It has liquid water on its surface and is currently the only world known to support life."
+ },
+ {
+ name:"MARS",image:"https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=900&q=85",
+ short:"The red planet with a fascinating past.",
+ info:"Mars is the fourth planet from the Sun. Its reddish appearance comes from iron minerals in its soil. Scientists study it to understand whether life could ever have existed there."
+ },
+ {
+ name:"JUPITER",image:"https://images.unsplash.com/photo-1630839437035-dac17da580d0?auto=format&fit=crop&w=900&q=85",
+ short:"The largest planet in our solar system.",
+ info:"Jupiter is a giant planet made mostly of hydrogen and helium. It is famous for its enormous storms, including the Great Red Spot."
+ },
+ {
+ name:"SATURN",image:"https://images.unsplash.com/photo-1614732484003-ef9881555dc3?auto=format&fit=crop&w=900&q=85",
+ short:"A giant world with spectacular rings.",
+ info:"Saturn is a gas giant surrounded by a beautiful ring system made mainly of ice and rocky particles."
+ },
+ {
+ name:"URANUS",image:"https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=900&q=85",
+ short:"An icy planet that rotates on its side.",
+ info:"Uranus is an ice giant with a blue-green colour caused by methane in its atmosphere. It rotates at an extreme tilt."
+ },
+ {
+ name:"NEPTUNE",image:"https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=900&q=85",
+ short:"A distant world with powerful winds.",
+ info:"Neptune is the eighth planet from the Sun. It is a cold, distant ice giant known for its deep blue appearance and extremely fast winds."
+ }
+];
+
+const grid=document.getElementById("planetGrid");
+
+planets.forEach((planet,index)=>{
+ const card=document.createElement("article");
+ card.className="card";
+ card.innerHTML=`
+  <img src="${planet.image}" alt="${planet.name} planet" loading="lazy">
+  <div class="card-content">
+   <h3>${planet.name}</h3>
+   <p>${planet.short}</p>
+   <button type="button" onclick="openPlanet(${index})">EXPLORE PLANET ↗</button>
+  </div>`;
+ grid.appendChild(card);
+});
+
+function openPlanet(index){
+ const planet=planets[index];
+ document.getElementById("modalTitle").textContent=planet.name;
+ document.getElementById("modalText").textContent=planet.info;
+ document.getElementById("planetModal").classList.add("show");
+}
+function closePlanet(){
+ document.getElementById("planetModal").classList.remove("show");
+}
+document.getElementById("planetModal").addEventListener("click",event=>{
+ if(event.target.id==="planetModal")closePlanet();
+});
+</script>
+
 </body>
 </html>
-
